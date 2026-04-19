@@ -1,16 +1,12 @@
 import Image from 'next/image'
 
 const C = {
-  bg: '#FFFDEB',
-  text: '#434343',
-  coral: '#E2835A',
-  coralLight: '#FFD2BE',
-  gold: '#9A7F35',
-  goldLight: '#FFFABE',
-  navy: '#043C4C',
-  cyan: '#1CB7D3',
-  mint: '#43D598',
-  mintLight: '#BEFFE4',
+  bg:        '#FFFFFF',
+  text:      '#0A0A0A',
+  gray:      '#767676',
+  grayLight: '#F2F2F2',
+  black:     '#0A0A0A',
+  border:    'rgba(0,0,0,0.12)',
 }
 
 const label: React.CSSProperties = {
@@ -18,6 +14,7 @@ const label: React.CSSProperties = {
   letterSpacing: '0.16em',
   textTransform: 'uppercase',
   fontWeight: 500,
+  fontFamily: 'var(--font-space), sans-serif',
 }
 
 const projects = [
@@ -26,70 +23,70 @@ const projects = [
     project: 'Barcelona Flagship',
     category: 'Retail Design',
     image: '/images/adidas-barcelona.jpg',
-    color: C.navy,
+    color: '#1A1A1A',
   },
   {
     client: 'Nike',
     project: 'Nike ID',
     category: 'Retail Design',
     image: '/images/nike-id.jpg',
-    color: C.coral,
+    color: '#1A1A1A',
   },
   {
     client: 'OL Lyon',
     project: 'Stadium Store',
     category: 'Retail Design',
     image: '/images/ol-lyon.jpg',
-    color: C.gold,
+    color: '#1A1A1A',
   },
   {
     client: 'Viessmann',
     project: 'Palác ARA',
     category: 'Spatial Design',
     image: '/images/viessmann-ara.png',
-    color: C.cyan,
+    color: '#1A1A1A',
   },
   {
     client: 'Viessmann',
     project: 'Palác Diamant',
     category: 'Spatial Design',
     image: '/images/viessmann-diamant.png',
-    color: C.mint,
+    color: '#1A1A1A',
   },
   {
     client: 'Kofola',
     project: 'Targa Florio',
     category: 'Brand Experience',
     image: '/images/kofola.png',
-    color: C.coral,
+    color: '#1A1A1A',
   },
   {
     client: 'adidas',
     project: 'PUREBOOST',
     category: 'Product Design',
     image: '/images/adidas-pureboost.jpg',
-    color: C.navy,
+    color: '#1A1A1A',
   },
   {
     client: 'adidas',
     project: 'Man in the Van',
     category: 'Brand Experience',
     image: '/images/adidas-van.jpg',
-    color: C.gold,
+    color: '#1A1A1A',
   },
   {
     client: "Levi's",
     project: 'Na Příkopě',
     category: 'Retail Design',
     image: null,
-    color: C.coral,
+    color: '#1A1A1A',
   },
   {
     client: 'FC Barcelona',
     project: 'BARCA Campaign',
     category: 'Brand Experience',
     image: null,
-    color: C.navy,
+    color: '#1A1A1A',
   },
 ]
 
@@ -97,20 +94,17 @@ const services = [
   {
     num: '01',
     title: 'Retail Design',
-    body: 'Flagship stores, product displays, and retail concepts that convert visitors into loyal customers.',
-    accent: C.coral,
+    body: 'Flagships, displays, full fit-outs. We build stores that make people spend money. That\'s why you hire us.',
   },
   {
     num: '02',
     title: 'Spatial Design',
-    body: 'Branded showrooms, offices, and environments that communicate your values through space.',
-    accent: C.gold,
+    body: 'Your space is your brand. We make sure it doesn\'t embarrass you.',
   },
   {
     num: '03',
     title: 'Brand Experience',
-    body: 'Pop-up activations, campaign installations, and immersive moments that people remember.',
-    accent: C.navy,
+    body: 'Pop-ups and installations people actually give a shit about. Not just something for the Instagram story.',
   },
 ]
 
@@ -126,7 +120,7 @@ export default function Home() {
         top: 0,
         zIndex: 100,
         backgroundColor: C.bg,
-        borderBottom: '1px solid rgba(67,67,67,0.1)',
+        borderBottom: `1px solid ${C.border}`,
         padding: '0 48px',
         height: '68px',
         display: 'flex',
@@ -134,7 +128,7 @@ export default function Home() {
         justifyContent: 'space-between',
       }}>
         <a href="#" style={{ lineHeight: 0, display: 'block' }}>
-          <img src="/logo.svg" alt="FLUO" style={{ height: '26px', width: 'auto' }} />
+          <img src="/logo-black.svg" alt="FLUO" style={{ height: '26px', width: 'auto' }} />
         </a>
         <div className="nav-desktop" style={{ display: 'flex', gap: '40px', alignItems: 'center' }}>
           {(['Work', 'Services', 'About'] as const).map(item => (
@@ -149,11 +143,11 @@ export default function Home() {
           ))}
           <a
             href="#contact"
-            className="btn-coral"
+            className="btn-black"
             style={{
               ...label,
-              backgroundColor: C.coral,
-              color: C.bg,
+              backgroundColor: C.black,
+              color: '#FFFFFF',
               textDecoration: 'none',
               padding: '10px 26px',
               display: 'inline-block',
@@ -180,55 +174,56 @@ export default function Home() {
       >
         {/* Text */}
         <div style={{ flex: '0 0 46%' }}>
-          <p style={{ ...label, color: C.coral, marginBottom: '28px' }}>
+          <p style={{ ...label, color: C.gray, marginBottom: '28px' }}>
             Retail Design Studio
           </p>
           <h1 style={{
             fontSize: 'clamp(54px, 6.5vw, 108px)',
             lineHeight: 0.97,
             fontWeight: 400,
-            color: C.navy,
-            letterSpacing: '-0.025em',
+            color: C.black,
             marginBottom: '36px',
           }}>
-            Where<br />function<br />meets form.
+            Spaces that sell.<br />We build them.
           </h1>
           <p style={{
             fontSize: '16px',
             lineHeight: 1.75,
             color: C.text,
-            opacity: 0.75,
+            opacity: 0.7,
             maxWidth: '380px',
             marginBottom: '52px',
+            fontFamily: 'var(--font-space), sans-serif',
           }}>
-            Premium retail experiences and spatial design for brands that demand excellence.
+            We design retail. People buy shit. That&apos;s the whole thing.
           </p>
           <div style={{ display: 'flex', gap: '28px', alignItems: 'center', flexWrap: 'wrap' }}>
             <a
               href="#work"
-              className="btn-navy"
+              className="btn-black"
               style={{
                 ...label,
-                backgroundColor: C.navy,
-                color: C.bg,
+                backgroundColor: C.black,
+                color: '#FFFFFF',
                 textDecoration: 'none',
                 padding: '15px 34px',
                 display: 'inline-block',
               }}
             >
-              See our work
+              The work
             </a>
             <a
               href="#contact"
+              className="btn-outline-black"
               style={{
                 ...label,
-                color: C.navy,
+                color: C.black,
                 textDecoration: 'none',
-                borderBottom: `1px solid ${C.navy}`,
+                borderBottom: `1px solid ${C.black}`,
                 paddingBottom: '3px',
               }}
             >
-              Get in touch →
+              Talk to us →
             </a>
           </div>
         </div>
@@ -281,17 +276,17 @@ export default function Home() {
       <div
         className="client-strip"
         style={{
-          borderTop: '1px solid rgba(67,67,67,0.1)',
-          borderBottom: '1px solid rgba(67,67,67,0.1)',
+          borderTop: `1px solid ${C.border}`,
+          borderBottom: `1px solid ${C.border}`,
           padding: '18px 48px',
           display: 'flex',
           gap: '52px',
           alignItems: 'center',
         }}
       >
-        <p style={{ ...label, color: C.gold, flexShrink: 0 }}>Trusted by</p>
+        <p style={{ ...label, color: C.gray, flexShrink: 0 }}>Clients who get it</p>
         {clients.map(c => (
-          <span key={c} style={{ fontSize: '14px', fontWeight: 500, color: C.text, opacity: 0.45, whiteSpace: 'nowrap' }}>
+          <span key={c} style={{ fontSize: '14px', fontWeight: 500, color: C.text, opacity: 0.4, whiteSpace: 'nowrap', fontFamily: 'var(--font-space), sans-serif' }}>
             {c}
           </span>
         ))}
@@ -306,8 +301,8 @@ export default function Home() {
           maxWidth: '1440px',
           margin: '0 auto 64px',
         }}>
-          <h2 style={{ ...label, color: C.text }}>Selected Work</h2>
-          <span style={{ fontSize: '13px', color: C.text, opacity: 0.3 }}>{projects.length} projects</span>
+          <h2 style={{ ...label, color: C.text, fontFamily: 'var(--font-space), sans-serif' }}>The Work</h2>
+          <span style={{ fontSize: '13px', color: C.text, opacity: 0.3, fontFamily: 'var(--font-space), sans-serif' }}>{projects.length} projects</span>
         </div>
 
         <div
@@ -342,19 +337,8 @@ export default function Home() {
                   style={{ objectFit: 'cover' }}
                 />
               ) : (
-                <div style={{
-                  width: '100%',
-                  height: '100%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}>
-                  <span style={{
-                    fontSize: '88px',
-                    fontWeight: 700,
-                    color: 'rgba(255,253,235,0.12)',
-                    letterSpacing: '-0.04em',
-                  }}>
+                <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <span style={{ fontSize: '88px', fontWeight: 700, color: 'rgba(255,255,255,0.08)', letterSpacing: '-0.04em', fontFamily: 'var(--font-anton), sans-serif' }}>
                     {p.client.replace(/[^a-zA-Z]/g, '').charAt(0)}
                   </span>
                 </div>
@@ -367,27 +351,27 @@ export default function Home() {
                 left: 0,
                 right: 0,
                 padding: '20px 24px',
-                background: 'linear-gradient(to top, rgba(4,60,76,0.78) 0%, transparent 100%)',
+                background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%)',
               }}>
-                <p style={{ color: C.bg, fontSize: '15px', fontWeight: 500 }}>{p.client}</p>
-                <p style={{ color: 'rgba(255,253,235,0.6)', fontSize: '13px', marginTop: '2px' }}>{p.project}</p>
+                <p style={{ color: '#FFFFFF', fontSize: '15px', fontWeight: 500, fontFamily: 'var(--font-space), sans-serif' }}>{p.client}</p>
+                <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '13px', marginTop: '2px', fontFamily: 'var(--font-space), sans-serif' }}>{p.project}</p>
               </div>
 
               {/* Hover overlay */}
               <div className="project-overlay" style={{
                 position: 'absolute',
                 inset: 0,
-                backgroundColor: 'rgba(4,60,76,0.93)',
+                backgroundColor: 'rgba(0,0,0,0.93)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'flex-end',
                 padding: '32px',
               }}>
-                <p style={{ ...label, color: C.coral, marginBottom: '10px' }}>{p.category}</p>
-                <h3 style={{ fontSize: '26px', color: C.bg, fontWeight: 400, lineHeight: 1.15, marginBottom: '8px' }}>
+                <p style={{ ...label, color: '#FFFFFF', opacity: 0.5, marginBottom: '10px' }}>{p.category}</p>
+                <h3 style={{ fontSize: '26px', color: '#FFFFFF', fontWeight: 400, lineHeight: 1.15, marginBottom: '8px' }}>
                   {p.project}
                 </h3>
-                <p style={{ fontSize: '13px', color: 'rgba(255,253,235,0.45)', letterSpacing: '0.04em' }}>{p.client}</p>
+                <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.4)', letterSpacing: '0.04em', fontFamily: 'var(--font-space), sans-serif' }}>{p.client}</p>
               </div>
             </div>
           ))}
@@ -395,20 +379,20 @@ export default function Home() {
       </section>
 
       {/* ── SERVICES ── */}
-      <section id="services" className="section-pad" style={{ padding: '120px 48px', backgroundColor: C.goldLight }}>
+      <section id="services" className="section-pad" style={{ padding: '120px 48px', backgroundColor: C.grayLight }}>
         <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
-          <h2 style={{ ...label, color: C.text, marginBottom: '80px' }}>What we do</h2>
+          <h2 style={{ ...label, color: C.text, marginBottom: '80px', fontFamily: 'var(--font-space), sans-serif' }}>How we operate</h2>
           <div
             className="services-grid"
             style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '64px' }}
           >
             {services.map(s => (
               <div key={s.num}>
-                <p style={{ ...label, color: s.accent, marginBottom: '28px' }}>{s.num}</p>
-                <h3 style={{ fontSize: '38px', fontWeight: 400, color: C.navy, lineHeight: 1.1, marginBottom: '20px' }}>
+                <p style={{ ...label, color: C.gray, marginBottom: '28px' }}>{s.num}</p>
+                <h3 style={{ fontSize: '38px', fontWeight: 400, color: C.black, lineHeight: 1.1, marginBottom: '20px' }}>
                   {s.title}
                 </h3>
-                <p style={{ fontSize: '15px', lineHeight: 1.78, color: C.text, opacity: 0.8 }}>{s.body}</p>
+                <p style={{ fontSize: '15px', lineHeight: 1.78, color: C.text, opacity: 0.75, fontFamily: 'var(--font-space), sans-serif' }}>{s.body}</p>
               </div>
             ))}
           </div>
@@ -416,53 +400,55 @@ export default function Home() {
       </section>
 
       {/* ── ABOUT ── */}
-      <section id="about" className="section-pad" style={{ backgroundColor: C.navy, padding: '140px 48px' }}>
+      <section id="about" className="section-pad" style={{ backgroundColor: C.black, padding: '140px 48px' }}>
         <div style={{ maxWidth: '860px', margin: '0 auto', textAlign: 'center' }}>
-          <p style={{ ...label, color: C.mint, marginBottom: '56px' }}>About FLUO</p>
+          <p style={{ ...label, color: 'rgba(255,255,255,0.4)', marginBottom: '56px' }}>Who the f*ck we are</p>
           <p style={{
             fontSize: 'clamp(22px, 3vw, 42px)',
             lineHeight: 1.44,
-            color: C.bg,
+            color: '#FFFFFF',
             fontWeight: 400,
             marginBottom: '44px',
+            fontFamily: 'var(--font-anton), sans-serif',
           }}>
-            On a mission to materialise the eternal balance of function and form, for the modern lifestyle that demands unique and usable style.
+            We design spaces for brands that give a damn about results. Not awards. Results.
           </p>
           <p style={{
             fontSize: '16px',
             lineHeight: 1.8,
-            color: 'rgba(255,253,235,0.5)',
+            color: 'rgba(255,255,255,0.45)',
             maxWidth: '500px',
             margin: '0 auto',
+            fontFamily: 'var(--font-space), sans-serif',
           }}>
-            Our design principles seek to transform unique spaces into special experiences that your customers will love.
+            Function first. Every time. Everything else is bullshit.
           </p>
         </div>
       </section>
 
       {/* ── CONTACT CTA ── */}
-      <section id="contact" className="section-pad" style={{ backgroundColor: C.coral, padding: '140px 48px', textAlign: 'center' }}>
-        <p style={{ ...label, color: 'rgba(255,253,235,0.55)', marginBottom: '40px' }}>Start a project</p>
+      <section id="contact" className="section-pad" style={{ backgroundColor: C.black, padding: '140px 48px', textAlign: 'center', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+        <p style={{ ...label, color: 'rgba(255,255,255,0.35)', marginBottom: '40px' }}>Make it happen</p>
         <h2 style={{
           fontSize: 'clamp(48px, 7vw, 112px)',
           fontWeight: 400,
-          color: C.bg,
+          color: '#FFFFFF',
           lineHeight: 0.95,
-          letterSpacing: '-0.03em',
           marginBottom: '60px',
         }}>
-          Let&apos;s work<br />together.
+          Let&apos;s build something<br />worth a damn.
         </h2>
         <a
           href="mailto:hello@fluo.studio"
           style={{
             fontSize: '22px',
-            color: C.bg,
+            color: '#FFFFFF',
             textDecoration: 'none',
-            borderBottom: '2px solid rgba(255,253,235,0.3)',
+            borderBottom: '2px solid rgba(255,255,255,0.25)',
             paddingBottom: '6px',
             letterSpacing: '0.01em',
             fontWeight: 300,
+            fontFamily: 'var(--font-space), sans-serif',
           }}
         >
           hello@fluo.studio
@@ -470,10 +456,10 @@ export default function Home() {
       </section>
 
       {/* ── FOOTER ── */}
-      <footer style={{ backgroundColor: C.navy, padding: '40px 48px', borderTop: '1px solid rgba(255,253,235,0.07)' }}>
+      <footer style={{ backgroundColor: '#000000', padding: '40px 48px', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
         <div className="footer-inner" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <img src="/logo-white.svg" alt="FLUO" style={{ height: '22px', width: 'auto' }} />
-          <p style={{ fontSize: '12px', color: 'rgba(255,253,235,0.3)', letterSpacing: '0.05em' }}>
+          <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.25)', letterSpacing: '0.05em', fontFamily: 'var(--font-space), sans-serif' }}>
             © {new Date().getFullYear()} FLUO. All rights reserved.
           </p>
           <div className="footer-links" style={{ display: 'flex', gap: '32px' }}>
@@ -482,7 +468,7 @@ export default function Home() {
                 key={l}
                 href={`#${l.toLowerCase()}`}
                 className="nav-link"
-                style={{ ...label, color: 'rgba(255,253,235,0.4)', fontSize: '11px', textDecoration: 'none' }}
+                style={{ ...label, color: 'rgba(255,255,255,0.35)', fontSize: '11px', textDecoration: 'none' }}
               >
                 {l}
               </a>

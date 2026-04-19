@@ -1,23 +1,30 @@
 import type { Metadata } from 'next'
-import { League_Spartan } from 'next/font/google'
+import { Anton, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 
-const spartan = League_Spartan({
+const anton = Anton({
+  weight: '400',
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-spartan',
+  variable: '--font-anton',
+  display: 'swap',
+})
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+  variable: '--font-space',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
   title: 'FLUO — Retail Design Studio',
-  description: 'Premium retail experiences and spatial design for brands that demand excellence.',
+  description: 'We design retail. People buy shit. That\'s the whole thing.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={spartan.variable}>{children}</body>
+      <body className={`${anton.variable} ${spaceGrotesk.variable}`}>{children}</body>
     </html>
   )
 }

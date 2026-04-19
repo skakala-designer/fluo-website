@@ -7,11 +7,15 @@ html {
 }
 
 body {
-  background-color: #FFFDEB;
-  color: #434343;
-  font-family: var(--font-spartan), 'League Spartan', sans-serif;
+  background-color: #FFFFFF;
+  color: #0A0A0A;
+  font-family: var(--font-space), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-anton), sans-serif;
 }
 
 /* ── Portfolio card interactions ── */
@@ -47,25 +51,25 @@ body {
   left: 0;
   width: 0;
   height: 1px;
-  background: #043C4C;
+  background: #0A0A0A;
   transition: width 0.25s ease;
 }
 .nav-link:hover::after {
   width: 100%;
 }
 
-/* ── CTA button hover ── */
-.btn-navy {
-  transition: background-color 0.2s ease;
+/* ── CTA button hovers ── */
+.btn-black {
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
-.btn-navy:hover {
-  background-color: #E2835A !important;
+.btn-black:hover {
+  background-color: #444444 !important;
 }
-.btn-coral {
+.btn-outline-black {
   transition: opacity 0.2s ease;
 }
-.btn-coral:hover {
-  opacity: 0.88;
+.btn-outline-black:hover {
+  opacity: 0.6;
 }
 
 /* ── Responsive ── */
