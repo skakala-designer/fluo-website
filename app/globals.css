@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFDEB;
+  color: #434343;
+  font-family: var(--font-spartan), 'League Spartan', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Portfolio card interactions ── */
+.project-card .project-overlay {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+.project-card .project-img {
+  transition: transform 0.65s ease;
+}
+.project-card:hover .project-img {
+  transform: scale(1.07);
+}
+.project-card .project-label {
+  transition: opacity 0.3s ease;
+}
+.project-card:hover .project-label {
+  opacity: 0;
+}
+
+/* ── Nav link underline ── */
+.nav-link {
+  position: relative;
+  text-decoration: none;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #043C4C;
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ── CTA button hover ── */
+.btn-navy {
+  transition: background-color 0.2s ease;
+}
+.btn-navy:hover {
+  background-color: #E2835A !important;
+}
+.btn-coral {
+  transition: opacity 0.2s ease;
+}
+.btn-coral:hover {
+  opacity: 0.88;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .hero-images { display: none !important; }
+  .portfolio-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .services-grid { grid-template-columns: 1fr !important; gap: 52px !important; }
+}
+
+@media (max-width: 768px) {
+  .nav-desktop { display: none !important; }
+  .hero-section { padding: 56px 24px !important; min-height: auto !important; }
+  .section-pad { padding: 80px 24px !important; }
+  .client-strip { padding: 16px 24px !important; overflow-x: auto; gap: 28px !important; }
+  .footer-inner { flex-direction: column !important; gap: 20px !important; align-items: center !important; text-align: center; }
+  .footer-links { display: none !important; }
+}
+
+@media (max-width: 520px) {
+  .portfolio-grid { grid-template-columns: 1fr !important; }
+}
